@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>se6liferlygood website</title>
+    <style>
+        #canvas {
+            position: absolute;
+            background: black;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            left: 0
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <script>
+        canvas = document.getElementById("canvas")
+        ctx = canvas.getContext("2d")
+        canvas.height = 1;
+        canvas.width = 1;
+        var bool = false
+        ctx.fillStyle = "white";
+        var flicker = () => {
+            bool = !bool
+            bool? ctx.fillRect(0,0,1,1):ctx.clearRect(0,0,1,1);
+            requestAnimationFrame(flicker)
+        }
+        flicker()
+    </script>
+</body>
+</html>
